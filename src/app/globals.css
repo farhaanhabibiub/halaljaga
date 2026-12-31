@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "./desain.css";
+
+/* Semua warna, ukuran, dan jarak desain ada di sini. Nama setelah --color- menjadi kelas Tailwind, misalnya bg-utama. */
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+@theme static {
+
+  /* dasar */
+  --color-latar: #F5F7FC;
+  --color-panel: #FFFFFF;
+  --color-garis: #DDE2EF;
+  --color-garis-isian: #7C86A3;
+  --color-teks: #151B33;
+  --color-sekunder: #4B5470;
+  --color-utama: #2447D8;
+  --color-utama-tekan: #1B37AD;
+
+  /* aksen bidang, teksnya selalu --color-teks */
+  --color-kuning: #FFD84D;
+  --color-biru-muda: #C9F0FF;
+  --color-merah-muda: #FFD3E6;
+
+  /* pelaku */
+  --color-koordinator: #2447D8;
+  --color-agen-bahan: #0B7C9C;
+  --color-agen-laporan: #C42A78;
+  --color-agen-perubahan: #7A3FD0;
+  --color-kode-aturan: #151B33;
+  --color-pihak-lain: #4B5470;
+
+  /* status */
+  --color-bersih: #0F6B43;
+  --color-bersih-bidang: #D9F5E6;
+  --color-perlu: #8A4B00;
+  --color-perlu-bidang: #FFEDC2;
+  --color-haram: #A61B2B;
+  --color-haram-bidang: #FFDFE1;
+
+  /* huruf */
+  --text-keterangan: 12px;
+  --text-isi: 14px;
+  --text-panel: 15px;
+  --text-halaman: 22px;
+  --text-angka: 28px;
+
+  /* ukuran dan jarak */
+  --lebar-maks: 1440px;
+  --lebar-sisi: 208px;
+  --jarak-tepi: 20px;
+  --jarak-panel: 12px;
+  --padding-panel: 14px;
+  --tinggi-baris: 40px;
+  --tinggi-tombol: 36px;
+  --radius-panel: 10px;
+  --radius-kontrol: 6px;
+}

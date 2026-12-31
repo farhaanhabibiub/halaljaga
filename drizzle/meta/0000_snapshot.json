@@ -1,0 +1,1262 @@
+{
+  "id": "a9a08241-97ff-4012-9687-4de61d146667",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.bahan": {
+      "name": "bahan",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "toko_id": {
+          "name": "toko_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "merek": {
+          "name": "merek",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "produsen": {
+          "name": "produsen",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "komposisi": {
+          "name": "komposisi",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "tanpa_tambahan": {
+          "name": "tanpa_tambahan",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "stok": {
+          "name": "stok",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "bahan_toko_id_toko_id_fk": {
+          "name": "bahan_toko_id_toko_id_fk",
+          "tableFrom": "bahan",
+          "tableTo": "toko",
+          "columnsFrom": [
+            "toko_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.dokumen_bahan": {
+      "name": "dokumen_bahan",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "bahan_id": {
+          "name": "bahan_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nomor_sertifikat": {
+          "name": "nomor_sertifikat",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "merek": {
+          "name": "merek",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "produsen": {
+          "name": "produsen",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "berlaku_sampai": {
+          "name": "berlaku_sampai",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tautan_berkas": {
+          "name": "tautan_berkas",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "dokumen_bahan_bahan_id_bahan_id_fk": {
+          "name": "dokumen_bahan_bahan_id_bahan_id_fk",
+          "tableFrom": "dokumen_bahan",
+          "tableTo": "bahan",
+          "columnsFrom": [
+            "bahan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.hasil_baca_label": {
+      "name": "hasil_baca_label",
+      "schema": "",
+      "columns": {
+        "sidik_foto": {
+          "name": "sidik_foto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "model": {
+          "name": "model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hasil": {
+          "name": "hasil",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "hasil_baca_label_sidik_foto_model_pk": {
+          "name": "hasil_baca_label_sidik_foto_model_pk",
+          "columns": [
+            "sidik_foto",
+            "model"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.hasil_bahan": {
+      "name": "hasil_bahan",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kasus_id": {
+          "name": "kasus_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bahan_id": {
+          "name": "bahan_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "urutan": {
+          "name": "urutan",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama_tertulis": {
+          "name": "nama_tertulis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "referensi_id": {
+          "name": "referensi_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "status_bahan",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'perlu_bukti'"
+        },
+        "alasan": {
+          "name": "alasan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "judul_sumber": {
+          "name": "judul_sumber",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tautan_sumber": {
+          "name": "tautan_sumber",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "hasil_bahan_kasus_id_kasus_id_fk": {
+          "name": "hasil_bahan_kasus_id_kasus_id_fk",
+          "tableFrom": "hasil_bahan",
+          "tableTo": "kasus",
+          "columnsFrom": [
+            "kasus_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "hasil_bahan_bahan_id_bahan_id_fk": {
+          "name": "hasil_bahan_bahan_id_bahan_id_fk",
+          "tableFrom": "hasil_bahan",
+          "tableTo": "bahan",
+          "columnsFrom": [
+            "bahan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "hasil_bahan_referensi_id_referensi_bahan_id_fk": {
+          "name": "hasil_bahan_referensi_id_referensi_bahan_id_fk",
+          "tableFrom": "hasil_bahan",
+          "tableTo": "referensi_bahan",
+          "columnsFrom": [
+            "referensi_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.jejak_audit": {
+      "name": "jejak_audit",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kasus_id": {
+          "name": "kasus_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pelaku": {
+          "name": "pelaku",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kejadian": {
+          "name": "kejadian",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rincian": {
+          "name": "rincian",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "jejak_audit_kasus_id_kasus_id_fk": {
+          "name": "jejak_audit_kasus_id_kasus_id_fk",
+          "tableFrom": "jejak_audit",
+          "tableTo": "kasus",
+          "columnsFrom": [
+            "kasus_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kasus": {
+      "name": "kasus",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "produk_id": {
+          "name": "produk_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jenis": {
+          "name": "jenis",
+          "type": "jenis_kasus",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tahap": {
+          "name": "tahap",
+          "type": "tahap_kasus",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'konfirmasi_data'"
+        },
+        "berjalan_sejak": {
+          "name": "berjalan_sejak",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "galat_terakhir": {
+          "name": "galat_terakhir",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "kasus_produk_id_produk_id_fk": {
+          "name": "kasus_produk_id_produk_id_fk",
+          "tableFrom": "kasus",
+          "tableTo": "produk",
+          "columnsFrom": [
+            "produk_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.laporan": {
+      "name": "laporan",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kasus_id": {
+          "name": "kasus_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "versi": {
+          "name": "versi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "isi": {
+          "name": "isi",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "laporan_kasus_id_kasus_id_fk": {
+          "name": "laporan_kasus_id_kasus_id_fk",
+          "tableFrom": "laporan",
+          "tableTo": "kasus",
+          "columnsFrom": [
+            "kasus_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.pemakaian_ai": {
+      "name": "pemakaian_ai",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "toko_id": {
+          "name": "toko_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jenis": {
+          "name": "jenis",
+          "type": "jenis_pemakaian",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token_masuk": {
+          "name": "token_masuk",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "token_keluar": {
+          "name": "token_keluar",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pemakaian_ai_toko_id_toko_id_fk": {
+          "name": "pemakaian_ai_toko_id_toko_id_fk",
+          "tableFrom": "pemakaian_ai",
+          "tableTo": "toko",
+          "columnsFrom": [
+            "toko_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.pengguna": {
+      "name": "pengguna",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "toko_id": {
+          "name": "toko_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "peran": {
+          "name": "peran",
+          "type": "peran",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pengguna_toko_id_toko_id_fk": {
+          "name": "pengguna_toko_id_toko_id_fk",
+          "tableFrom": "pengguna",
+          "tableTo": "toko",
+          "columnsFrom": [
+            "toko_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.persetujuan": {
+      "name": "persetujuan",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "usulan_id": {
+          "name": "usulan_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pengguna_id": {
+          "name": "pengguna_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "keputusan": {
+          "name": "keputusan",
+          "type": "keputusan",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sidik_isi": {
+          "name": "sidik_isi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "persetujuan_usulan_id_usulan_aksi_id_fk": {
+          "name": "persetujuan_usulan_id_usulan_aksi_id_fk",
+          "tableFrom": "persetujuan",
+          "tableTo": "usulan_aksi",
+          "columnsFrom": [
+            "usulan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "persetujuan_pengguna_id_pengguna_id_fk": {
+          "name": "persetujuan_pengguna_id_pengguna_id_fk",
+          "tableFrom": "persetujuan",
+          "tableTo": "pengguna",
+          "columnsFrom": [
+            "pengguna_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "persetujuan_usulan_id_unique": {
+          "name": "persetujuan_usulan_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "usulan_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.pesan_pemasok": {
+      "name": "pesan_pemasok",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "usulan_id": {
+          "name": "usulan_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kasus_id": {
+          "name": "kasus_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bahan_id": {
+          "name": "bahan_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "isi": {
+          "name": "isi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jawaban": {
+          "name": "jawaban",
+          "type": "jawaban_pemasok",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pesan_pemasok_usulan_id_usulan_aksi_id_fk": {
+          "name": "pesan_pemasok_usulan_id_usulan_aksi_id_fk",
+          "tableFrom": "pesan_pemasok",
+          "tableTo": "usulan_aksi",
+          "columnsFrom": [
+            "usulan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "pesan_pemasok_kasus_id_kasus_id_fk": {
+          "name": "pesan_pemasok_kasus_id_kasus_id_fk",
+          "tableFrom": "pesan_pemasok",
+          "tableTo": "kasus",
+          "columnsFrom": [
+            "kasus_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "pesan_pemasok_bahan_id_bahan_id_fk": {
+          "name": "pesan_pemasok_bahan_id_bahan_id_fk",
+          "tableFrom": "pesan_pemasok",
+          "tableTo": "bahan",
+          "columnsFrom": [
+            "bahan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "pesan_pemasok_usulan_id_unique": {
+          "name": "pesan_pemasok_usulan_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "usulan_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.produk": {
+      "name": "produk",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "toko_id": {
+          "name": "toko_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "status_menu",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'aktif'"
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "produk_toko_id_toko_id_fk": {
+          "name": "produk_toko_id_toko_id_fk",
+          "tableFrom": "produk",
+          "tableTo": "toko",
+          "columnsFrom": [
+            "toko_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.produk_bahan": {
+      "name": "produk_bahan",
+      "schema": "",
+      "columns": {
+        "produk_id": {
+          "name": "produk_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bahan_id": {
+          "name": "bahan_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "produk_bahan_produk_id_produk_id_fk": {
+          "name": "produk_bahan_produk_id_produk_id_fk",
+          "tableFrom": "produk_bahan",
+          "tableTo": "produk",
+          "columnsFrom": [
+            "produk_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "produk_bahan_bahan_id_bahan_id_fk": {
+          "name": "produk_bahan_bahan_id_bahan_id_fk",
+          "tableFrom": "produk_bahan",
+          "tableTo": "bahan",
+          "columnsFrom": [
+            "bahan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "produk_bahan_produk_id_bahan_id_pk": {
+          "name": "produk_bahan_produk_id_bahan_id_pk",
+          "columns": [
+            "produk_id",
+            "bahan_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.referensi_bahan": {
+      "name": "referensi_bahan",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sinonim": {
+          "name": "sinonim",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "kode_e": {
+          "name": "kode_e",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kelompok": {
+          "name": "kelompok",
+          "type": "kelompok_aturan",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "wajib_tanpa_tambahan": {
+          "name": "wajib_tanpa_tambahan",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "alasan": {
+          "name": "alasan",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "judul_sumber": {
+          "name": "judul_sumber",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tautan_sumber": {
+          "name": "tautan_sumber",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "diperiksa_pada": {
+          "name": "diperiksa_pada",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "referensi_bahan_nama_unique": {
+          "name": "referensi_bahan_nama_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "nama"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.toko": {
+      "name": "toko",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nama": {
+          "name": "nama",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.usulan_aksi": {
+      "name": "usulan_aksi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kasus_id": {
+          "name": "kasus_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jenis": {
+          "name": "jenis",
+          "type": "jenis_usulan",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "isi": {
+          "name": "isi",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sidik_isi": {
+          "name": "sidik_isi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "status_usulan",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'menunggu_izin'"
+        },
+        "dibuat_pada": {
+          "name": "dibuat_pada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "usulan_aksi_kasus_id_kasus_id_fk": {
+          "name": "usulan_aksi_kasus_id_kasus_id_fk",
+          "tableFrom": "usulan_aksi",
+          "tableTo": "kasus",
+          "columnsFrom": [
+            "kasus_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.jawaban_pemasok": {
+      "name": "jawaban_pemasok",
+      "schema": "public",
+      "values": [
+        "sertifikat",
+        "tidak_ada"
+      ]
+    },
+    "public.jenis_kasus": {
+      "name": "jenis_kasus",
+      "schema": "public",
+      "values": [
+        "cek_bahan",
+        "ganti_bahan"
+      ]
+    },
+    "public.jenis_pemakaian": {
+      "name": "jenis_pemakaian",
+      "schema": "public",
+      "values": [
+        "baca_label",
+        "jalankan_agen"
+      ]
+    },
+    "public.jenis_usulan": {
+      "name": "jenis_usulan",
+      "schema": "public",
+      "values": [
+        "kirim_permintaan_bukti",
+        "finalkan_laporan",
+        "ganti_bahan",
+        "jeda_menu",
+        "buka_menu"
+      ]
+    },
+    "public.kelompok_aturan": {
+      "name": "kelompok_aturan",
+      "schema": "public",
+      "values": [
+        "diharamkan",
+        "dikecualikan",
+        "titik_kritis"
+      ]
+    },
+    "public.keputusan": {
+      "name": "keputusan",
+      "schema": "public",
+      "values": [
+        "setuju",
+        "tolak"
+      ]
+    },
+    "public.peran": {
+      "name": "peran",
+      "schema": "public",
+      "values": [
+        "pemilik",
+        "pendamping"
+      ]
+    },
+    "public.status_bahan": {
+      "name": "status_bahan",
+      "schema": "public",
+      "values": [
+        "tidak_ada_masalah",
+        "perlu_bukti",
+        "terindikasi_haram"
+      ]
+    },
+    "public.status_menu": {
+      "name": "status_menu",
+      "schema": "public",
+      "values": [
+        "aktif",
+        "dijeda"
+      ]
+    },
+    "public.status_usulan": {
+      "name": "status_usulan",
+      "schema": "public",
+      "values": [
+        "menunggu_izin",
+        "dijalankan",
+        "ditolak",
+        "diganti"
+      ]
+    },
+    "public.tahap_kasus": {
+      "name": "tahap_kasus",
+      "schema": "public",
+      "values": [
+        "konfirmasi_data",
+        "diperiksa",
+        "menunggu_bukti",
+        "draf_laporan",
+        "selesai",
+        "dibatalkan"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
